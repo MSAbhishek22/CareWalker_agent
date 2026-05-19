@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareWalker | JacHacks Spring MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Holographic Background -->
+    <div class="bg-decor">
+        <div class="orb orb-saffron"></div>
+        <div class="orb orb-green"></div>
+        <div class="orb orb-navy"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar 3d-card">
+        <div class="brand">
+            <div class="brand-icon-wrapper">
+                <i data-lucide="activity" class="text-saffron"></i>
+            </div>
+            <h1>CareWalker</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active" data-target="home">Home</a></li>
+            <li><a href="#about" data-target="about">About Graph</a></li>
+            <li><a href="#dashboard" class="btn-dashboard" data-target="dashboard">Launch MVP Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        
+        <!-- ================= HOME SECTION ================= -->
+        <section id="home" class="view-section active-view">
+            <div class="hero-content">
+                <div class="badge 3d-float">🏆 JacHacks Spring Submission</div>
+                <h1 class="hero-title">Graph-Native Healthcare. <br> <span class="gradient-text">Powered by Jac.</span></h1>
+                <p class="hero-subtitle">1 in 5 patients in India is readmitted within 30 days of discharge. Not because medicine failed — but because no one followed up.</p>
+                
+                <div class="hero-cards">
+                    <div class="feature-card 3d-card floating-slow" data-tilt>
+                        <div class="icon-circle saffron-bg"><i data-lucide="network"></i></div>
+                        <h3>Agentic AI</h3>
+                        <p>Fully autonomous post-discharge care walkers using <code>by_llm()</code>.</p>
+                    </div>
+                    <div class="feature-card 3d-card floating-med" data-tilt>
+                        <div class="icon-circle green-bg"><i data-lucide="heart-pulse"></i></div>
+                        <h3>Continuous Care</h3>
+                        <p>Proactive check-ins preventing readmissions in Tier-2/3 clinics.</p>
+                    </div>
+                    <div class="feature-card 3d-card floating-fast" data-tilt>
+                        <div class="icon-circle navy-bg"><i data-lucide="shield-check"></i></div>
+                        <h3>Graph Architecture</h3>
+                        <p>Patient pathways mapped natively as JAC nodes and edges.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT SECTION ================= -->
+        <section id="about" class="view-section">
+            <div class="about-container 3d-card" data-tilt>
+                <h2>The Architecture</h2>
+                <div class="arch-visual">
+                    <div class="node 3d-float">Discharge</div>
+                    <i data-lucide="arrow-right"></i>
+                    <div class="node 3d-float">Medications</div>
+                    <i data-lucide="arrow-right"></i>
+                    <div class="node active-node 3d-float saffron-glow">Symptoms to Watch</div>
+                    <i data-lucide="arrow-right"></i>
+                    <div class="node 3d-float">Risk Thresholds</div>
+                </div>
+                <p class="arch-text">CareWalker doesn't just prompt an LLM. It spawns a dedicated <strong>Jac Walker</strong> for each patient that traverses their unique care graph daily. It translates plain-language patient replies into clinical risk scores natively.</p>
+            </div>
+        </section>
+
+        <!-- ================= DASHBOARD MVP SECTION ================= -->
+        <section id="dashboard" class="view-section">
+            <div class="dashboard-wrapper">
+                
+                <!-- Left Panel: Active Patients -->
+                <div class="panel patient-panel 3d-card" data-tilt>
+                    <div class="panel-header">
+                        <h2>Active Patient Walkers</h2>
+                        <button class="btn btn-outline" id="add-patient-btn"><i data-lucide="plus"></i> Add Patient</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="patient-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Diagnosis Node</th>
+                                    <th>Risk Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patient-list">
+                                <tr class="active-patient-row selected-row" data-id="104" data-patient-name="Rajesh Kumar" data-patient-id="#CW-104" data-diagnosis="Type 2 Diabetes + Mild Cardiac">
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar saffron-avatar">RK</div>
+                                            <div>
+                                                <strong>Rajesh Kumar</strong>
+                                                <div class="text-sm">#CW-104</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Type 2 Diabetes + Mild Cardiac</td>
+                                    <td id="rajesh-status"><span class="badge badge-green">Stable / Monitoring</span></td>
+                                </tr>
+                                <tr class="active-patient-row" data-id="892" data-patient-name="Priya Sharma" data-patient-id="#CW-892" data-diagnosis="Post-Op Knee Surgery">
+                                    <td>
+                                        <div class="patient-cell">
+                                            <div class="avatar navy-avatar">PS</div>
+                                            <div>
+                                                <strong>Priya Sharma</strong>
+                                                <div class="text-sm">#CW-892</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Post-Op Knee Surgery</td>
+                                    <td><span class="badge badge-green">Stable</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Live Agent Sandbox -->
+                <div class="panel chat-panel 3d-card" data-tilt>
+                    <div class="panel-header chat-header">
+                        <div>
+                            <h2>Live Agent Sandbox</h2>
+                            <span class="status-indicator"><span class="pulse"></span> Connected to Walker</span>
+                        </div>
+                        <button class="btn btn-icon" id="reset-chat" title="Reset Sandbox"><i data-lucide="rotate-ccw"></i></button>
+                    </div>
+                    
+                    <!-- Alert Banner -->
+                    <div class="alert-banner 3d-float" id="critical-alert" style="display: none;">
+                        <div class="alert-icon"><i data-lucide="alert-triangle"></i></div>
+                        <div class="alert-info">
+                            <strong>CRITICAL RISK THRESHOLD CROSSED</strong>
+                            <span>Action required for Rajesh Kumar. LLM detected severe symptoms.</span>
+                        </div>
+                        <button class="btn btn-danger 3d-btn" id="review-now-btn">Review Now</button>
+                    </div>
+
+                    <!-- Chat Stream -->
+                    <div class="chat-stream" id="chat-stream">
+                        <div class="system-message">
+                            <i data-lucide="cpu"></i>
+                            <span>Walker initialized for Rajesh Kumar. Traversing: <code>[Symptoms to Watch]</code></span>
+                        </div>
+                        <div class="message msg-agent">
+                            <div class="bubble 3d-bubble">Namaste Rajesh ji, checking in on your recovery. Have you experienced any chest pain, dizziness, or shortness of breath today?</div>
+                            <div class="meta">CareWalker Agent • Just now</div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-area">
+                        <input type="text" id="patient-input" placeholder="Type reply as Rajesh (e.g. 'I feel dizzy and have chest pain' or 'I am fine')..." autocomplete="off">
+                        <button id="send-msg-btn" class="btn btn-primary 3d-btn"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="review-modal">
+        <div class="modal-content 3d-card">
+            <div class="modal-header">
+                <h2>Clinical Review: Rajesh Kumar</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Trigger:</strong> The <code>by_llm()</code> engine mapped patient reply to critical nodes [Chest Pain, Dizziness].</p>
+                <div class="risk-graph-visual">
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 30%; background: var(--indian-green);"><span>Baseline</span></div>
+                        <div class="bar" style="height: 40%; background: var(--indian-saffron);"><span>Yesterday</span></div>
+                        <div class="bar" style="height: 95%; background: var(--color-danger); animation: pulseRed 2s infinite;"><span>Current</span></div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-outline">Call Patient</button>
+                    <button class="btn btn-primary 3d-btn close-modal-action">Acknowledge Alert</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Patient Modal -->
+    <div class="modal-overlay" id="add-patient-modal">
+        <div class="modal-content 3d-card">
+            <div class="modal-header">
+                <h2>Spawn New CareWalker</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body form-body">
+                <div class="form-group">
+                    <label>Patient Name</label>
+                    <input type="text" id="new-patient-name" placeholder="e.g. Anil Kapoor" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Diagnosis Node</label>
+                    <input type="text" id="new-patient-diagnosis" placeholder="e.g. Hypertension" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>Patient ID</label>
+                    <input type="text" id="new-patient-id" placeholder="e.g. #CW-501" autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary 3d-btn" id="submit-patient-btn">Spawn Agent</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content 3d-card">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Global Settings for JacHacks Demo Mode are currently locked. System is running on latest Jaclang stable release.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-outline close-modal-action">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
